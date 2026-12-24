@@ -8,15 +8,23 @@ base = json.load(open(sys.argv[1], encoding="utf-8")); packs = pathlib.Path(sys.
 OLD = "https://raw.githubusercontent.com/stripesvr/kernel-launcher/main/"
 NOTES = {"gorilla-tag": ["Saturns Menu Port: black and white theme, search with a keyboard", "New: not tested on a headset yet. Pick the older version if it has problems"],
          "lethal-ape": ["Saturns Menu Port: black and white theme, search with a keyboard", "New: not tested on a headset yet. Pick the older version if it has problems"],
-         "scary-baboon": ["Saturns Menu Port: black and white theme, search with a keyboard", "New: not tested on a headset yet. Pick the older version if it has problems"]}
-TEXT = {"gorilla-tag": "Saturns Menu Port, based on Seralyth", "lethal-ape": "Saturns Menu Port. Mods by Aspen, SilentErased and Stripes", "scary-baboon": "Saturns Menu Port. Mods by Stripes, Rouge and JKLModz", "animal-company": "Bunimod for Animal Company"}
+         "scary-baboon": ["Saturns Menu Port: black and white theme, search with a keyboard", "New: not tested on a headset yet. Pick the older version if it has problems"],
+         "gym-class": ["Saturns Menu Port (beta): Mods / Troll / Visuals / Settings, search + keyboard, Discord button", "Aimbot and fling default OFF - use private/modded lobbies. Open the menu in-game with the Start/menu button"]}
+TEXT = {"gorilla-tag": "Saturns Menu Port, based on Seralyth", "lethal-ape": "Saturns Menu Port. Mods by Aspen, SilentErased and Stripes", "scary-baboon": "Saturns Menu Port. Mods by Stripes, Rouge and JKLModz", "animal-company": "Bunimod for Animal Company", "gym-class": "Saturns Menu Port for Gym Class (beta)"}
+# Games Saturns adds that are not in the base catalog. Cover is a full URL so it is used as-is.
+NEW_GAMES = [{"id": "gym-class", "name": "Gym Class", "package": "com.IRLStudios.GymClass",
+              "description": "Saturns Menu Port for Gym Class (beta)", "entry": "run.sh",
+              "cover": f"https://github.com/{REPO}/releases/download/gym-class-v0.9.0/gym-class-cover.webp", "versions": []}]
+present = {g["id"] for g in base["games"]}
+for ng in NEW_GAMES:
+    if ng["id"] not in present: base["games"].append(copy.deepcopy(ng))
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest(); today = datetime.date.today().isoformat(); games = []
 for g in copy.deepcopy(base["games"]):
     g["description"] = TEXT.get(g["id"], g["description"])
     if g.get("cover") and "://" not in g["cover"]: g["cover"] = OLD + g["cover"]
     g["versions"] = [v for v in g["versions"] if REPO not in v["zip"]]
     for z in sorted(packs.glob(g["id"] + "-*.zip"), reverse=True):
-        ver = z.stem[len(g["id"]) + 1:]; zf = zipfile.ZipFile(z); entry = g["versions"][0]["entry"]; assert entry in zf.namelist(), entry
+        ver = z.stem[len(g["id"]) + 1:]; zf = zipfile.ZipFile(z); entry = (g["versions"][0]["entry"] if g["versions"] else g.get("entry", "run.sh")); assert entry in zf.namelist(), entry
         g["versions"].insert(0, {"version": ver, "date": today, "zip": f"https://github.com/{REPO}/releases/download/{g['id']}-v{ver}/{z.name}", "size": z.stat().st_size, "sha256": sha(z), "entry": entry, "notes": NOTES[g["id"]],
             "files": [{"name": i.filename, "size": i.file_size} for i in zf.infolist() if not i.is_dir()]})
     games.append(g)

@@ -1341,6 +1341,82 @@
      ]
     }
    ]
+  },
+  {
+   "id": "gym-class",
+   "name": "Gym Class",
+   "package": "com.IRLStudios.GymClass",
+   "description": "Saturns Menu Port for Gym Class (beta)",
+   "entry": "run.sh",
+   "cover": "https://github.com/ryk75/saturns-launcher/releases/download/gym-class-v0.9.0/gym-class-cover.webp",
+   "versions": [
+    {
+     "version": "0.9.0",
+     "date": "2026-12-24",
+     "zip": "https://github.com/ryk75/saturns-launcher/releases/download/gym-class-v0.9.0/gym-class-0.9.0.zip",
+     "size": 24965698,
+     "sha256": "4a9660cd81c1781908e052379f18c9c227ead6e6e1922c0724ce690301c6c2b1",
+     "entry": "run.sh",
+     "notes": [
+      "Saturns Menu Port (beta): Mods / Troll / Visuals / Settings, search + keyboard, Discord button",
+      "Aimbot and fling default OFF - use private/modded lobbies. Open the menu in-game with the Start/menu button"
+     ],
+     "files": [
+      {
+       "name": "run.sh",
+       "size": 233
+      },
+      {
+       "name": "GymClassMenu/run.sh",
+       "size": 3763
+      },
+      {
+       "name": "GymClassMenu/build.sh",
+       "size": 888
+      },
+      {
+       "name": "GymClassMenu/README.md",
+       "size": 1925
+      },
+      {
+       "name": "GymClassMenu/FEATURES.md",
+       "size": 1334
+      },
+      {
+       "name": "GymClassMenu/libs/gc_injector",
+       "size": 58604792
+      },
+      {
+       "name": "GymClassMenu/libs/gc_injector.sha256",
+       "size": 77
+      },
+      {
+       "name": "GymClassMenu/libs/libgymclass.js",
+       "size": 184865
+      },
+      {
+       "name": "GymClassMenu/libs/FRIDA-COPYING.txt",
+       "size": 2416
+      },
+      {
+       "name": "GymClassMenu/src/main.ts",
+       "size": 25949
+      },
+      {
+       "name": "GymClassMenu/src/frida-il2cpp-bridge.js",
+       "size": 162065
+      },
+      {
+       "name": "GymClassMenu/src/package.json",
+       "size": 295
+      },
+      {
+       "name": "GymClassMenu/src/tsconfig.json",
+       "size": 244
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -33,6 +33,6 @@ for g in copy.deepcopy(base["games"]):
         g["versions"].insert(0, {"version": ver, "date": today, "zip": f"https://github.com/{REPO}/releases/download/{g['id']}-v{ver}/{z.name}", "size": z.stat().st_size, "sha256": sha(z), "entry": entry, "notes": VNOTES.get((g["id"], ver), NOTES[g["id"]]),
             "files": [{"name": i.filename, "size": i.file_size} for i in zf.infolist() if not i.is_dir()]})
     games.append(g)
-out = {"schema": 1, "app": {"versions": [{"version": "0.3.0", "date": today, "apk": f"https://github.com/{REPO}/releases/download/launcher/SaturnsLauncher.apk", "size": apk.stat().st_size, "sha256": sha(apk), "notes": ["First Saturns Launcher release"]}]}, "removed": {}, "games": games}
+out = {"schema": 1, "app": {"versions": [{"version": "0.3.1", "date": today, "apk": f"https://github.com/{REPO}/releases/download/launcher/SaturnsLauncher.apk", "size": apk.stat().st_size, "sha256": sha(apk), "notes": ["Launcher 0.3.1 - Gym Class added to the catalog; installs over the old build (same key)"]}]}, "removed": {}, "games": games}
 (HERE / "games.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 for g in games: print(g["id"], [(v["version"], v["zip"].split("/")[3]) for v in g["versions"]])

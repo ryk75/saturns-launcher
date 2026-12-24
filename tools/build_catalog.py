@@ -10,6 +10,9 @@ NOTES = {"gorilla-tag": ["Saturns Menu Port: black and white theme, search with 
          "lethal-ape": ["Saturns Menu Port: black and white theme, search with a keyboard", "New: not tested on a headset yet. Pick the older version if it has problems"],
          "scary-baboon": ["Saturns Menu Port: black and white theme, search with a keyboard", "New: not tested on a headset yet. Pick the older version if it has problems"],
          "gym-class": ["Saturns Menu Port (beta): Mods / Troll / Visuals / Settings, search + keyboard, Discord button", "Aimbot and fling default OFF - use private/modded lobbies. Open the menu in-game with the Start/menu button"]}
+# Per-version note overrides, keyed by (id, version). Falls back to NOTES[id].
+VNOTES = {("gym-class", "1.0.0"): ["Saturns Menu Port: Mods / Troll / Visuals / Settings, search + keyboard, Discord button",
+                                   "Stable: aim / fling / auto-dunk locked to Gym Class after on-device recon. Aimbot/fling default OFF - private lobbies"]}
 TEXT = {"gorilla-tag": "Saturns Menu Port, based on Seralyth", "lethal-ape": "Saturns Menu Port. Mods by Aspen, SilentErased and Stripes", "scary-baboon": "Saturns Menu Port. Mods by Stripes, Rouge and JKLModz", "animal-company": "Bunimod for Animal Company", "gym-class": "Saturns Menu Port for Gym Class (beta)"}
 # Games Saturns adds that are not in the base catalog. Cover is a full URL so it is used as-is.
 NEW_GAMES = [{"id": "gym-class", "name": "Gym Class", "package": "com.IRLStudios.GymClass",
@@ -25,7 +28,7 @@ for g in copy.deepcopy(base["games"]):
     g["versions"] = [v for v in g["versions"] if REPO not in v["zip"]]
     for z in sorted(packs.glob(g["id"] + "-*.zip"), reverse=True):
         ver = z.stem[len(g["id"]) + 1:]; zf = zipfile.ZipFile(z); entry = (g["versions"][0]["entry"] if g["versions"] else g.get("entry", "run.sh")); assert entry in zf.namelist(), entry
-        g["versions"].insert(0, {"version": ver, "date": today, "zip": f"https://github.com/{REPO}/releases/download/{g['id']}-v{ver}/{z.name}", "size": z.stat().st_size, "sha256": sha(z), "entry": entry, "notes": NOTES[g["id"]],
+        g["versions"].insert(0, {"version": ver, "date": today, "zip": f"https://github.com/{REPO}/releases/download/{g['id']}-v{ver}/{z.name}", "size": z.stat().st_size, "sha256": sha(z), "entry": entry, "notes": VNOTES.get((g["id"], ver), NOTES[g["id"]]),
             "files": [{"name": i.filename, "size": i.file_size} for i in zf.infolist() if not i.is_dir()]})
     games.append(g)
 out = {"schema": 1, "app": {"versions": [{"version": "0.3.0", "date": today, "apk": f"https://github.com/{REPO}/releases/download/launcher/SaturnsLauncher.apk", "size": apk.stat().st_size, "sha256": sha(apk), "notes": ["First Saturns Launcher release"]}]}, "removed": {}, "games": games}

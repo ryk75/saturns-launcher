@@ -1351,6 +1351,72 @@
    "cover": "https://github.com/ryk75/saturns-launcher/releases/download/gym-class-v0.9.0/gym-class-cover.webp",
    "versions": [
     {
+     "version": "0.9.3",
+     "date": "2026-12-24",
+     "zip": "https://github.com/ryk75/saturns-launcher/releases/download/gym-class-v0.9.3/gym-class-0.9.3.zip",
+     "size": 24969057,
+     "sha256": "c5451abb1d93dcbd0ab551eeb2891e096eae715d9110ec1e6bf2aa344c5d1ddc",
+     "entry": "run.sh",
+     "notes": [
+      "Saturns Menu Port (beta): Mods / Troll / Visuals / Settings, search + keyboard, Discord button",
+      "Aimbot and fling default OFF - use private/modded lobbies. Open the menu in-game with the Start/menu button"
+     ],
+     "files": [
+      {
+       "name": "run.sh",
+       "size": 233
+      },
+      {
+       "name": "GymClassMenu/run.sh",
+       "size": 10489
+      },
+      {
+       "name": "GymClassMenu/build.sh",
+       "size": 888
+      },
+      {
+       "name": "GymClassMenu/README.md",
+       "size": 1925
+      },
+      {
+       "name": "GymClassMenu/FEATURES.md",
+       "size": 1334
+      },
+      {
+       "name": "GymClassMenu/libs/gc_injector",
+       "size": 58604792
+      },
+      {
+       "name": "GymClassMenu/libs/gc_injector.sha256",
+       "size": 77
+      },
+      {
+       "name": "GymClassMenu/libs/libgymclass.js",
+       "size": 186194
+      },
+      {
+       "name": "GymClassMenu/libs/FRIDA-COPYING.txt",
+       "size": 2416
+      },
+      {
+       "name": "GymClassMenu/src/main.ts",
+       "size": 28432
+      },
+      {
+       "name": "GymClassMenu/src/frida-il2cpp-bridge.js",
+       "size": 162065
+      },
+      {
+       "name": "GymClassMenu/src/package.json",
+       "size": 295
+      },
+      {
+       "name": "GymClassMenu/src/tsconfig.json",
+       "size": 244
+      }
+     ]
+    },
+    {
      "version": "0.9.2",
      "date": "2026-12-24",
      "zip": "https://github.com/ryk75/saturns-launcher/releases/download/gym-class-v0.9.2/gym-class-0.9.2.zip",

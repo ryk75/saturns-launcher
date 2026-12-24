@@ -2,7 +2,9 @@
 usage: python tools/build_catalog.py base_games.json packs_folder launcher.apk
 Your packs become the newest version of each game. Versions already in the base catalog stay as older choices,
 still downloaded from where they were published and still checked against their sha256."""
-import copy, datetime, hashlib, json, pathlib, sys, zipfile
+import copy, datetime, hashlib, json, pathlib, re, sys, zipfile
+def vkey(stem_ver):  # numeric version sort: "0.9.1" -> (0,9,1), newest sorts last
+    return tuple(int(n) for n in re.findall(r"\d+", stem_ver))
 REPO = "ryk75/saturns-launcher"; HERE = pathlib.Path(__file__).resolve().parent.parent
 base = json.load(open(sys.argv[1], encoding="utf-8")); packs = pathlib.Path(sys.argv[2]); apk = pathlib.Path(sys.argv[3])
 OLD = "https://raw.githubusercontent.com/stripesvr/kernel-launcher/main/"
@@ -26,7 +28,7 @@ for g in copy.deepcopy(base["games"]):
     g["description"] = TEXT.get(g["id"], g["description"])
     if g.get("cover") and "://" not in g["cover"]: g["cover"] = OLD + g["cover"]
     g["versions"] = [v for v in g["versions"] if REPO not in v["zip"]]
-    for z in sorted(packs.glob(g["id"] + "-*.zip"), reverse=True):
+    for z in sorted(packs.glob(g["id"] + "-*.zip"), key=lambda p: vkey(p.stem[len(g["id"]) + 1:])):
         ver = z.stem[len(g["id"]) + 1:]; zf = zipfile.ZipFile(z); entry = (g["versions"][0]["entry"] if g["versions"] else g.get("entry", "run.sh")); assert entry in zf.namelist(), entry
         g["versions"].insert(0, {"version": ver, "date": today, "zip": f"https://github.com/{REPO}/releases/download/{g['id']}-v{ver}/{z.name}", "size": z.stat().st_size, "sha256": sha(z), "entry": entry, "notes": VNOTES.get((g["id"], ver), NOTES[g["id"]]),
             "files": [{"name": i.filename, "size": i.file_size} for i in zf.infolist() if not i.is_dir()]})

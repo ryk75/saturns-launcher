@@ -1,0 +1,25 @@
+"""Writes games.json.
+usage: python tools/build_catalog.py base_games.json packs_folder launcher.apk
+Your packs become the newest version of each game. Versions already in the base catalog stay as older choices,
+still downloaded from where they were published and still checked against their sha256."""
+import copy, datetime, hashlib, json, pathlib, sys, zipfile
+REPO = "ryk75/saturns-launcher"; HERE = pathlib.Path(__file__).resolve().parent.parent
+base = json.load(open(sys.argv[1], encoding="utf-8")); packs = pathlib.Path(sys.argv[2]); apk = pathlib.Path(sys.argv[3])
+OLD = "https://raw.githubusercontent.com/stripesvr/kernel-launcher/main/"
+NOTES = {"gorilla-tag": ["Saturns Menu Port: black and white theme, search with a keyboard", "New: not tested on a headset yet. Pick the older version if it has problems"],
+         "lethal-ape": ["Saturns Menu Port: black and white theme, search with a keyboard", "New: not tested on a headset yet. Pick the older version if it has problems"],
+         "scary-baboon": ["Saturns Menu Port: black and white theme, search with a keyboard", "New: not tested on a headset yet. Pick the older version if it has problems"]}
+TEXT = {"gorilla-tag": "Saturns Menu Port, based on Seralyth", "lethal-ape": "Saturns Menu Port. Mods by Aspen, SilentErased and Stripes", "scary-baboon": "Saturns Menu Port. Mods by Stripes, Rouge and JKLModz", "animal-company": "Bunimod for Animal Company"}
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest(); today = datetime.date.today().isoformat(); games = []
+for g in copy.deepcopy(base["games"]):
+    g["description"] = TEXT.get(g["id"], g["description"])
+    if g.get("cover") and "://" not in g["cover"]: g["cover"] = OLD + g["cover"]
+    g["versions"] = [v for v in g["versions"] if REPO not in v["zip"]]
+    for z in sorted(packs.glob(g["id"] + "-*.zip"), reverse=True):
+        ver = z.stem[len(g["id"]) + 1:]; zf = zipfile.ZipFile(z); entry = g["versions"][0]["entry"]; assert entry in zf.namelist(), entry
+        g["versions"].insert(0, {"version": ver, "date": today, "zip": f"https://github.com/{REPO}/releases/download/{g['id']}-v{ver}/{z.name}", "size": z.stat().st_size, "sha256": sha(z), "entry": entry, "notes": NOTES[g["id"]],
+            "files": [{"name": i.filename, "size": i.file_size} for i in zf.infolist() if not i.is_dir()]})
+    games.append(g)
+out = {"schema": 1, "app": {"versions": [{"version": "0.3.0", "date": today, "apk": f"https://github.com/{REPO}/releases/download/app-v0.3.0/{apk.name}", "size": apk.stat().st_size, "sha256": sha(apk), "notes": ["First Saturns Launcher release"]}]}, "removed": {}, "games": games}
+(HERE / "games.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+for g in games: print(g["id"], [(v["version"], v["zip"].split("/")[3]) for v in g["versions"]])

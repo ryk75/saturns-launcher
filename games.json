@@ -631,15 +631,15 @@
    "cover": "https://raw.githubusercontent.com/stripesvr/kernel-launcher/main/games/lethal-ape/cover.webp",
    "versions": [
     {
-     "version": "1.1.0",
+     "version": "1.1.1",
      "date": "2026-12-24",
-     "zip": "https://github.com/ryk75/saturns-launcher/releases/download/lethal-ape-v1.1.0/lethal-ape-1.1.0.zip",
+     "zip": "https://github.com/ryk75/saturns-launcher/releases/download/lethal-ape-v1.1.1/lethal-ape-1.1.1.zip",
      "size": 2229161,
      "sha256": "5508fe554872962947a0a7fb09ac17e463351a05fd6a052299a753edc9c96da3",
      "entry": "LethalApeRootMenu/run.sh",
      "notes": [
-      "Saturns Menu Port: black and white theme, search with a keyboard",
-      "New: not tested on a headset yet. Pick the older version if it has problems"
+      "Working build, self-hosted",
+      "Fixes the crash on launch from the previous build. Reinstalls over it."
      ],
      "files": [
       {
@@ -980,15 +980,15 @@
    "cover": "https://raw.githubusercontent.com/stripesvr/kernel-launcher/main/games/scary-baboon/cover.webp",
    "versions": [
     {
-     "version": "1.1.0",
+     "version": "1.1.1",
      "date": "2026-12-24",
-     "zip": "https://github.com/ryk75/saturns-launcher/releases/download/scary-baboon-v1.1.0/scary-baboon-1.1.0.zip",
+     "zip": "https://github.com/ryk75/saturns-launcher/releases/download/scary-baboon-v1.1.1/scary-baboon-1.1.1.zip",
      "size": 3054927,
      "sha256": "4344fba1c777e68104d01e61e2821d7777cc1ec1733aa58b6cd6cc8947289d55",
      "entry": "ScaryBaboonRootMenu/run.sh",
      "notes": [
-      "Saturns Menu Port: black and white theme, search with a keyboard",
-      "New: not tested on a headset yet. Pick the older version if it has problems"
+      "Working build, self-hosted",
+      "Fixes the crash on launch from the previous build. Reinstalls over it."
      ],
      "files": [
       {

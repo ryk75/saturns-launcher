@@ -851,6 +851,36 @@
    "cover": "https://raw.githubusercontent.com/stripesvr/kernel-launcher/main/games/animal-company/cover.webp",
    "versions": [
     {
+     "version": "1.0.6",
+     "date": "2026-12-24",
+     "zip": "https://github.com/ryk75/saturns-launcher/releases/download/animal-company-v1.0.6/animal-company-1.0.6.zip",
+     "size": 68707316,
+     "sha256": "794af1bb01ad78f51cbac2d03053d58e2bca455ec6b53b2cc2cd879c4d0720d9",
+     "entry": "BuniModRootMenu/run.sh",
+     "notes": [
+      "Working build, self-hosted",
+      "Same mods as 1.0.5, now hosted on Saturns. Reinstalls over it."
+     ],
+     "files": [
+      {
+       "name": "BuniModRootMenu/README.md",
+       "size": 904
+      },
+      {
+       "name": "BuniModRootMenu/run.sh",
+       "size": 10328
+      },
+      {
+       "name": "BuniModRootMenu/libs/buni_injector",
+       "size": 2250608
+      },
+      {
+       "name": "BuniModRootMenu/libs/libbunimod.so",
+       "size": 82210376
+      }
+     ]
+    },
+    {
      "version": "1.0.5",
      "date": "2026-12-24",
      "zip": "https://github.com/stripesvr/kernel-launcher/releases/download/animal-company-v1.0.5/mods-1.0.5.zip",

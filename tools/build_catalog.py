@@ -11,19 +11,14 @@ OLD = "https://raw.githubusercontent.com/stripesvr/kernel-launcher/main/"
 NOTES = {"gorilla-tag": ["Saturns Menu Port: black and white theme, search with a keyboard", "New: not tested on a headset yet. Pick the older version if it has problems"],
          "lethal-ape": ["Saturns Menu Port: black and white theme, search with a keyboard", "New: not tested on a headset yet. Pick the older version if it has problems"],
          "scary-baboon": ["Saturns Menu Port: black and white theme, search with a keyboard", "New: not tested on a headset yet. Pick the older version if it has problems"],
-         "animal-company": ["Bunimod for Animal Company", "Working build, self-hosted on Saturns"],
-         "gym-class": ["Saturns Menu Port (beta): Mods / Troll / Visuals / Settings, search + keyboard, Discord button", "Aimbot and fling default OFF - use private/modded lobbies. Open the menu in-game with the Start/menu button"]}
+         "animal-company": ["Bunimod for Animal Company", "Working build, self-hosted on Saturns"]}
 # Per-version note overrides, keyed by (id, version). Falls back to NOTES[id].
-VNOTES = {("gym-class", "1.0.0"): ["Saturns Menu Port: Mods / Troll / Visuals / Settings, search + keyboard, Discord button",
-                                   "Stable: aim / fling / auto-dunk locked to Gym Class after on-device recon. Aimbot/fling default OFF - private lobbies"],
-          ("lethal-ape", "1.1.1"): ["Working build, self-hosted", "Fixes the crash on launch from the previous build. Reinstalls over it."],
+VNOTES = {("lethal-ape", "1.1.1"): ["Working build, self-hosted", "Fixes the crash on launch from the previous build. Reinstalls over it."],
           ("scary-baboon", "1.1.1"): ["Working build, self-hosted", "Fixes the crash on launch from the previous build. Reinstalls over it."],
           ("animal-company", "1.0.6"): ["Working build, self-hosted", "Same mods as 1.0.5, now hosted on Saturns. Reinstalls over it."]}
-TEXT = {"gorilla-tag": "Saturns Menu Port, based on Seralyth", "lethal-ape": "Saturns Menu Port. Mods by Aspen, SilentErased and Stripes", "scary-baboon": "Saturns Menu Port. Mods by Stripes, Rouge and JKLModz", "animal-company": "Bunimod for Animal Company", "gym-class": "Saturns Menu Port for Gym Class (beta)"}
+TEXT = {"gorilla-tag": "Saturns Menu Port, based on Seralyth", "lethal-ape": "Saturns Menu Port. Mods by Aspen, SilentErased and Stripes", "scary-baboon": "Saturns Menu Port. Mods by Stripes, Rouge and JKLModz", "animal-company": "Bunimod for Animal Company"}
 # Games Saturns adds that are not in the base catalog. Cover is a full URL so it is used as-is.
-NEW_GAMES = [{"id": "gym-class", "name": "Gym Class", "package": "com.IRLStudios.GymClass",
-              "description": "Saturns Menu Port for Gym Class (beta)", "entry": "run.sh",
-              "cover": f"https://github.com/{REPO}/releases/download/gym-class-v0.9.0/gym-class-cover.webp", "versions": []}]
+NEW_GAMES = []
 present = {g["id"] for g in base["games"]}
 for ng in NEW_GAMES:
     if ng["id"] not in present: base["games"].append(copy.deepcopy(ng))
